@@ -521,7 +521,7 @@ a{ color:inherit; }
 .netmap__state-label--tx{ left:48%; top:45%; }
 .netmap__state-label--nj{ left:82%; top:35%; }
 .netmap__state-label--ma{ left:78%; top:19%; }
-.netmap__state-label--ky{ left:67%; top:45%; }
+.netmap__state-label--ky{ left:67%; top:34%; }
 .netmap__stage:has(.netmap__state--ut:hover) .netmap__state-label--ut,
 .netmap__stage:has(.netmap__state--ut:focus) .netmap__state-label--ut,
 .netmap__stage:has(.netmap__state--ut.is-open) .netmap__state-label--ut,
@@ -734,7 +734,7 @@ a{ color:inherit; }
   .netmap__state-label--tx{ left:52%; top:43%; }
   .netmap__state-label--nj,
   .netmap__state-label--ma{ left:62%; }
-  .netmap__state-label--ky{ left:58%; top:43%; }
+  .netmap__state-label--ky{ left:58%; top:20%; }
   .partner-ticker span{ font-size:14px; }
   .usecases__list{ grid-template-columns:1fr; }
   .usecases__list li:last-child:nth-child(odd){ grid-column:auto; }

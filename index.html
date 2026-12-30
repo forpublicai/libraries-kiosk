@@ -23,6 +23,7 @@
   <script>document.documentElement.classList.add('js');</script>
 
   <link rel="stylesheet" href="landing.css?v=5" />
+  <link rel="stylesheet" href="patrons.css?v=1" />
 </head>
 <body>
 
@@ -33,12 +34,15 @@
         <img src="assets/imgs/lib-logo.png" alt="Public AI Libraries Project" width="1625" height="515" />
       </a>
       <nav class="nav__links" id="nav-links" aria-label="Section navigation">
+        <a href="#services">Services</a>
+        <a href="#classes">Classes</a>
         <a href="#why">Why libraries</a>
         <a href="#pilot">Pilot</a>
         <a href="#kiosk">The kiosk</a>
         <a href="#roadmap">Roadmap</a>
       </nav>
-      <a class="btn btn--solid nav__cta" href="#getinvolved">Get involved</a>
+      <a class="btn btn--ghost nav__cta" href="#getinvolved">Get involved</a>
+      <button class="btn btn--solid nav__signin" type="button" data-signin>Sign in</button>
       <button class="nav__toggle" aria-label="Toggle menu" aria-controls="nav-links" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -129,6 +133,48 @@
       </div>
     </section>
     </div><!-- /.hero-pin -->
+
+    <!-- ============================== SERVICES (for patrons) ============================== -->
+    <section class="section" id="services">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="eyebrow">For library patrons</p>
+          <h2 class="section__title">AI services from your library.</h2>
+          <p class="section__intro">Use them at the kiosk, or sign in from home with your library card. Your library pays, so you don&rsquo;t.</p>
+        </div>
+
+        <div class="shelfbar">
+          <p class="shelfbar__lib"><span id="shelf-library">No library chosen</span>
+            <button type="button" data-signin="choose" id="shelf-change">Choose your library</button></p>
+          <div class="shelfbar__filters" role="group" aria-label="Show services">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="learn" aria-pressed="false">Ask and learn</button>
+            <button type="button" data-filter="make" aria-pressed="false">Make</button>
+            <button type="button" data-filter="build" aria-pressed="false">Build</button>
+          </div>
+        </div>
+
+        <ul class="shelf" id="shelf"></ul>
+
+        <p class="shelf__more"><strong>More to come.</strong> We plan to add services from partners, services only your library offers, and services that run on your library&rsquo;s own computers.</p>
+        <p class="shelf__fine">Credits are your weekly allowance. They are free and renew every Monday.</p>
+      </div>
+    </section>
+
+    <!-- ============================== CLASSES ============================== -->
+    <section class="section section--warm" id="classes">
+      <div class="wrap classes">
+        <div class="classes__head">
+          <p class="eyebrow">Classes</p>
+          <h2 class="section__title">Learn it with a librarian.</h2>
+          <p class="section__intro">Small, free classes held at the library. No experience needed. Each library sets its own, so ask at the desk what is on near you.</p>
+        </div>
+        <div>
+          <p class="classes__example">Example classes</p>
+          <ul class="classes__list" id="class-list"></ul>
+        </div>
+      </div>
+    </section>
 
     <!-- ============================== WHY LIBRARIES ============================== -->
     <section class="section" id="why">
@@ -548,6 +594,33 @@
     </div>
   </footer>
 
+  <!-- ============================== SIGN IN ============================== -->
+  <dialog class="signin" id="signin" aria-labelledby="signin-title">
+    <button class="signin__close" type="button" data-close aria-label="Close">&times;</button>
+    <div id="signin-find">
+      <h2 class="signin__title" id="signin-title">Find your library</h2>
+      <label class="signin__label" for="signin-search">Library, city or state</label>
+      <input class="signin__input" id="signin-search" type="text" autocomplete="off" />
+      <ul class="signin__list" id="signin-list"></ul>
+      <p class="signin__fine" id="signin-none" role="status"></p>
+    </div>
+    <div id="signin-ready" hidden>
+      <h2 class="signin__title" id="signin-library" tabindex="-1"></h2>
+      <button class="signin__back" type="button" data-change>Choose a different library</button>
+      <div id="signin-open">
+        <p>You can sign in two ways:</p>
+        <dl class="signin__ways">
+          <dt>Library card</dt><dd>Your card number and PIN, the same ones you use for your library account.</dd>
+          <dt>Kiosk account</dt><dd>The username you made at the kiosk in your library.</dd>
+        </dl>
+        <a class="btn btn--solid btn--lg signin__go" id="signin-go" href="#">Continue to sign in</a>
+        <p class="signin__fine" id="signin-note" role="status">You type your card number and PIN on the next page, never on this one.</p>
+      </div>
+      <p id="signin-closed">This library has not opened sign-in from home yet. Every service is available at the kiosk inside the library.</p>
+    </div>
+  </dialog>
+
   <script src="landing.js?v=2"></script>
+  <script src="patrons.js?v=1"></script>
 </body>
 </html>
